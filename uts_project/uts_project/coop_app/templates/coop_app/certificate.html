@@ -1,0 +1,30 @@
+{% extends 'coop_app/base.html' %}
+{% block title %}Sertifikat{% endblock %}
+{% block content %}
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="#">Profile</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="{% url 'vacancies' %}">Lowongan</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'confirm_internship' %}">Magang</a></li>
+                <li class="nav-item"><a class="nav-link active" href="{% url 'certificate' %}">Sertifikat</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'report' %}">Laporan</a></li>
+            </ul>
+            <a href="{% url 'logout' %}" class="btn btn-outline-danger">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container card-container text-center">
+    <div class="certificate-box">
+        <h3 class="mb-4">Sertifikat COOP</h3>
+        <p><strong>{{ cert.name }}</strong><br>{{ cert.nim_prodi }}</p>
+        <p>Telah melaksanakan magang sebagai<br><strong>{{ cert.jabatan }}</strong></p>
+        <p>di Divisi {{ cert.divisi }}, {{ cert.perusahaan }} selama periode {{ cert.periode }}.<br>
+        Dengan ini dinyatakan telah lulus.</p>
+        <p class="mt-4"><strong>Nilai Konversi: {{ cert.nilai_konversi }}</strong></p>
+    </div>
+    <a href="{% url 'download_certificate' %}" class="btn btn-primary btn-lg mt-4">Download</a>
+</div>
+{% endblock %}

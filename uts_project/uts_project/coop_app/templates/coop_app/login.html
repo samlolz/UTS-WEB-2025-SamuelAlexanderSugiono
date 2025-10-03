@@ -1,0 +1,29 @@
+{% extends 'coop_app/base.html' %}
+{% block title %}Login / Register{% endblock %}
+{% block content %}
+<div class="form-container text-center">
+    <h2 class="mb-4">COOP Prasetiya Mulya</h2>
+
+    {% if error %}
+        <div class="alert alert-danger" role="alert">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        
+        <div class="mb-3">
+            {{ form.username }}
+        </div>
+        <div class="mb-3">
+            {{ form.password }}
+        </div>
+        
+        <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+            <button type="submit" class="btn btn-primary px-5">Login</button>
+            <a href="{% url 'register' %}" class="btn btn-secondary px-5">Register</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

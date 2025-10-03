@@ -1,0 +1,32 @@
+{% extends 'coop_app/base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="#">Profile</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="{% url 'vacancies' %}">Lowongan</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'confirm_internship' %}">Magang</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'certificate' %}">Sertifikat</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'report' %}">Laporan</a></li>
+            </ul>
+            <a href="{% url 'logout' %}" class="btn btn-outline-danger">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container card-container">
+    <h5>Selamat datang, {{ user.username }}!</h5>
+    <p class="text-muted">Status: [Belum Daftar]</p>
+    
+    <div class="coop-info-box">
+        <h4>Co-Operative Program</h4>
+        <p>Prasetiya Mulya</p>
+    </div>
+
+    <div class="text-center">
+        <button class="btn btn-primary btn-lg">Upload CV</button>
+    </div>
+</div>
+{% endblock %}

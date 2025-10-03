@@ -1,0 +1,44 @@
+{% extends 'coop_app/base.html' %}
+{% block title %}Laporan Progress{% endblock %}
+{% block content %}
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="#">Profile</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="{% url 'vacancies' %}">Lowongan</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'confirm_internship' %}">Magang</a></li>
+                <li class.nav-item"><a class="nav-link" href="{% url 'certificate' %}">Sertifikat</a></li>
+                <li class="nav-item"><a class="nav-link active" href="{% url 'report' %}">Laporan</a></li>
+            </ul>
+            <a href="{% url 'logout' %}" class="btn btn-outline-danger">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container card-container">
+    {% if has_internship %}
+        <div class="form-container" style="margin: 0; box-shadow: none; padding: 0;">
+            <h3 class="text-center mb-4">Laporan Bulanan Mahasiswa</h3>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="mb-2">{{ form.profil_perusahaan }}</div>
+                <div class="mb-2">{{ form.jobdesk }}</div>
+                <div class="mb-2">{{ form.suasana_lingkungan }}</div>
+                <div class="mb-2">{{ form.ilmu_terpakai }}</div>
+                <div class="mb-4">{{ form.kekurangan_pembelajaran }}</div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </div>
+            </form>
+        </div>
+    {% else %}
+        <div class="text-center">
+            <h3 class="mb-3">Akses Ditolak 🛑</h3>
+            <p>Anda harus melakukan **konfirmasi penerimaan magang** terlebih dahulu sebelum dapat mengisi laporan bulanan.</p>
+            <a href="{% url 'confirm_internship' %}" class="btn btn-success mt-3">Konfirmasi Magang Sekarang</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

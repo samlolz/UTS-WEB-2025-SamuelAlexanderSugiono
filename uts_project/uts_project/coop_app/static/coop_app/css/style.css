@@ -1,0 +1,48 @@
+body {
+    background-color: #e9ecef; /* Mengubah background menjadi abu-abu terang */
+}
+
+/* General containers for pages like dashboard, vacancies */
+.card-container {
+    max-width: 960px;
+    margin: 30px auto;
+    padding: 30px;
+    background: #ffffff; /* Latar belakang kartu utama menjadi putih */
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,.1);
+}
+
+/* Forms used in login, register, confirmation, report */
+.form-container {
+    max-width: 550px;
+    margin: 50px auto;
+    padding: 40px;
+    background: #ffffff; /* Latar belakang form menjadi putih */
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,.1);
+}
+
+/* Top Navigation Bar */
+.navbar {
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,.1);
+}
+
+/* Certificate styling */
+.certificate-box {
+    border: 2px solid #dee2e6;
+    background-color: #ffffff;
+    padding: 40px;
+    margin: 20px auto;
+    max-width: 700px;
+    border-radius: 5px;
+}
+
+/* Style baru untuk kotak abu-abu di dashboard */
+.coop-info-box {
+    background-color: #f8f9fa;
+    padding: 2rem;
+    border-radius: 5px;
+    text-align: center;
+    margin: 2rem 0;
+}

@@ -1,0 +1,9 @@
+{% extends 'coop_app/base.html' %}
+{% block title %}Lamaran Terkirim{% endblock %}
+{% block content %}
+<div class="container card-container text-center">
+    <h2 class="mb-4">✅ Lamaran Anda Telah Berhasil Dikirim</h2>
+    <p>Perusahaan akan meninjau lamaran Anda. Semoga berhasil!</p>
+    <a href="{% url 'vacancies' %}" class="btn btn-primary mt-3">Kembali ke Daftar Lowongan</a>
+</div>
+{% endblock %}
